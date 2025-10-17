@@ -6,7 +6,12 @@ from models import db, Category, Game, Publisher
 from utils.database import get_connection_string
 
 def create_app():
-    """Create and configure Flask app for database operations"""
+    """
+    Create and configure Flask app for database operations.
+    
+    Returns:
+        Flask: Configured Flask application instance
+    """
     app = Flask(__name__)
 
     # Configure and initialize the database
@@ -21,7 +26,12 @@ def create_app():
     return app
 
 def create_games():
-    """Create games, categories and publishers from CSV data for crowd funding platform"""
+    """
+    Create games, categories and publishers from CSV data for crowd funding platform.
+    
+    Reads game data from CSV file and creates corresponding database records
+    for games, categories, and publishers. Generates random star ratings for games.
+    """
     app = create_app()
     
     with app.app_context():
@@ -84,6 +94,12 @@ def create_games():
         print(f"Added {game_count} games with {len(categories)} categories and {len(publishers)} publishers")
 
 def seed_database():
+    """
+    Seed the database with initial game data.
+    
+    This is the main entry point for database seeding. Calls create_games()
+    to populate the database with games, categories, and publishers.
+    """
     create_games()
 
 if __name__ == '__main__':

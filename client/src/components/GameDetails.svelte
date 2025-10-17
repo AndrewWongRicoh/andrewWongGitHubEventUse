@@ -52,7 +52,11 @@
         }
     });
 
-    // Function to render stars based on rating
+    /**
+     * Render star rating as a string with stars and half-stars.
+     * @param rating - The numeric rating (0-5) or null
+     * @returns A string representation of the rating with star symbols
+     */
     function renderStarRating(rating: number | null): string {
         if (rating === null) return "Not yet rated";
         
