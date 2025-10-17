@@ -3,6 +3,14 @@ from .base import BaseModel
 from sqlalchemy.orm import validates, relationship
 
 class Publisher(BaseModel):
+    """
+    Publisher model representing game publishers.
+    
+    Attributes:
+        id (int): Primary key
+        name (str): Publisher name (unique)
+        description (str): Publisher description
+    """
     __tablename__ = 'publishers'
 
     id = db.Column(db.Integer, primary_key=True)
@@ -14,16 +22,48 @@ class Publisher(BaseModel):
 
     @validates('name')
     def validate_name(self, key, name):
+        """
+        Validate publisher name field.
+        
+        Args:
+            key (str): Field name being validated
+            name (str): Publisher name to validate
+            
+        Returns:
+            str: Validated publisher name
+        """
         return self.validate_string_length('Publisher name', name, min_length=2)
 
     @validates('description')
     def validate_description(self, key, description):
+        """
+        Validate publisher description field.
+        
+        Args:
+            key (str): Field name being validated
+            description (str): Description to validate
+            
+        Returns:
+            str: Validated description
+        """
         return self.validate_string_length('Description', description, min_length=10, allow_none=True)
 
     def __repr__(self):
+        """
+        Return string representation of Publisher object.
+        
+        Returns:
+            str: String representation showing publisher name
+        """
         return f'<Publisher {self.name}>'
 
     def to_dict(self):
+        """
+        Convert Publisher object to dictionary representation.
+        
+        Returns:
+            dict: Dictionary containing publisher data including game count
+        """
         return {
             'id': self.id,
             'name': self.name,
